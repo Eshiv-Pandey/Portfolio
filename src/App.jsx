@@ -3,6 +3,7 @@ import Hero from "./components/Hero";
 import NavBar from "./components/Navbar";
 import Features from "./components/Features";
 import Story from "./components/Story";
+import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
@@ -14,6 +15,7 @@ function App() {
       <About />
       <Features />
       <Story />
+      <Skills />
       <Contact />
       <Footer />
     </main>

@@ -2,179 +2,122 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/all";
 import { TiLocationArrow } from "react-icons/ti";
-import { useEffect, useRef, useState } from "react";
-
-import Button from "./Button";
-import VideoPreview from "./VideoPreview";
+import { fireRocketConfetti } from "../utils/confetti";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Hero = () => {
-  const [currentIndex, setCurrentIndex] = useState(1);
-  const [hasClicked, setHasClicked] = useState(false);
-
-  const [loading, setLoading] = useState(true);
-  const [loadedVideos, setLoadedVideos] = useState(0);
-
-  const totalVideos = 4;
-  const nextVdRef = useRef(null);
-
-  const handleVideoLoad = () => {
-    setLoadedVideos((prev) => prev + 1);
-  };
-
-  // ✅ Loader hides after FIRST video only
-  useEffect(() => {
-    if (loadedVideos >= 1) {
-      setLoading(false);
-    }
-  }, [loadedVideos]);
-
-  const handleMiniVdClick = () => {
-    setHasClicked(true);
-    setCurrentIndex((prevIndex) => (prevIndex % totalVideos) + 1);
-  };
-
-  useGSAP(
-    () => {
-      if (hasClicked) {
-        gsap.set("#next-video", { visibility: "visible" });
-
-        gsap.to("#next-video", {
-          transformOrigin: "center center",
-          scale: 1,
-          width: "100%",
-          height: "100%",
-          duration: 1,
-          ease: "power1.inOut",
-          onStart: () => nextVdRef.current?.play(),
-        });
-
-        gsap.from("#current-video", {
-          transformOrigin: "center center",
-          scale: 0,
-          duration: 1.5,
-          ease: "power1.inOut",
-        });
-      }
-    },
-    {
-      dependencies: [currentIndex],
-      revertOnUpdate: true,
-    }
-  );
-
   useGSAP(() => {
-    gsap.set("#video-frame", {
+    gsap.set("#hero-frame", {
       clipPath: "polygon(14% 0, 72% 0, 88% 90%, 0 95%)",
       borderRadius: "0% 0% 40% 10%",
     });
 
-    gsap.from("#video-frame", {
+    gsap.from("#hero-frame", {
       clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
       borderRadius: "0% 0% 0% 0%",
       ease: "power1.inOut",
       scrollTrigger: {
-        trigger: "#video-frame",
+        trigger: "#hero-frame",
         start: "center center",
         end: "bottom center",
         scrub: true,
       },
     });
+
+    gsap.from(".hero-reveal", {
+      opacity: 0,
+      y: 50,
+      stagger: 0.12,
+      duration: 1,
+      ease: "power3.out",
+      delay: 0.3,
+    });
   });
 
-  const getVideoSrc = (index) => `videos/hero-${index}.mp4`;
-
   return (
-    <div className="relative h-dvh w-screen overflow-x-hidden">
-      {loading && (
-        <div className="flex-center absolute z-[100] h-dvh w-screen overflow-hidden bg-violet-50">
-          <div className="three-body">
-            <div className="three-body__dot"></div>
-            <div className="three-body__dot"></div>
-            <div className="three-body__dot"></div>
-          </div>
-        </div>
-      )}
-
+    <div className="relative h-dvh w-screen overflow-x-hidden overflow-y-hidden">
       <div
-        id="video-frame"
+        id="hero-frame"
         className="relative z-10 h-dvh w-screen overflow-hidden rounded-lg bg-blue-75"
       >
-        <div>
-          {/* Mini preview (background load only) */}
-          <div className="mask-clip-path z-50 size-64 cursor-pointer overflow-hidden rounded-lg">
-            <VideoPreview>
-              <div
-                onClick={handleMiniVdClick}
-                className="scale-50 opacity-0 transition-all duration-500 ease-in hover:scale-100 hover:opacity-100"
-              >
-                <video
-                  ref={nextVdRef}
-                  src={getVideoSrc((currentIndex % totalVideos) + 1)}
-                  loop
-                  muted
-                  preload="metadata"
-                  id="current-video"
-                  className="size-64 origin-center scale-150 object-cover object-center"
-                  onLoadedData={handleVideoLoad}
-                />
-              </div>
-            </VideoPreview>
-          </div>
+        {/* Background video */}
+        <video
+          src="videos/hero1.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute left-0 top-0 size-full object-cover object-center"
+        />
 
-          {/* Animated switching video (background load) */}
-          <video
-            ref={nextVdRef}
-            src={getVideoSrc(currentIndex)}
-            loop
-            muted
-            preload="metadata"
-            id="next-video"
-            className="absolute-center invisible absolute z-20 size-64 object-cover object-center"
-            onLoadedData={handleVideoLoad}
-          />
+        {/* Dark overlay so text is readable */}
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(to right, rgba(5,0,15,0.82) 0%, rgba(5,0,15,0.55) 55%, rgba(0,0,0,0.1) 100%)" }}
+        />
 
-          {/* MAIN hero video (ONLY blocking video) */}
-          <video
-            src={getVideoSrc(
-              currentIndex === totalVideos - 1 ? 1 : currentIndex
-            )}
-            autoPlay
-            loop
-            muted
-            preload="auto"
-            className="absolute left-0 top-0 size-full object-cover object-center"
-            onLoadedData={handleVideoLoad}
-          />
-        </div>
-
-        <h1 className="special-font hero-heading absolute bottom-5 right-5 z-40 text-blue-75">
-          G<b>A</b>MING
+        {/* Bottom-right watermark inside frame */}
+        <h1
+          className="special-font hero-heading-sm absolute bottom-5 right-5 z-40 select-none pointer-events-none"
+          style={{ color: "rgba(223,223,240,0.15)" }}
+        >
+          Dev<b>e</b>loper
         </h1>
 
-        <div className="absolute left-0 top-0 z-40 size-full">
-          <div className="mt-24 px-5 sm:px-10">
-            <h1 className="special-font hero-heading text-blue-100">
-              redefi<b>n</b>e
-            </h1>
-
-            <p className="mb-5 max-w-64 font-robert-regular text-blue-100">
-              Enter the Metagame Layer <br /> Unleash the Play Economy
+        {/* Main text */}
+        <div className="absolute left-0 top-0 z-40 size-full pointer-events-none flex flex-col">
+          <div className="mt-24 px-5 sm:px-10 pb-24">
+            <p className="hero-reveal font-general text-[10px] uppercase tracking-[0.35em] text-violet-400 mb-3">
+              Full Stack Developer &nbsp;·&nbsp; AI / ML Enthusiast
             </p>
 
-            <Button
-              id="watch-trailer"
-              title="Watch trailer"
-              leftIcon={<TiLocationArrow />}
-              containerClass="bg-yellow-300 flex-center gap-1"
-            />
+            <h1 className="hero-reveal special-font hero-heading-name text-blue-75 leading-none">
+              Esh<b>i</b>v
+            </h1>
+            <h1
+              className="hero-reveal special-font hero-heading-name text-blue-75 leading-none"
+              style={{ marginTop: "-0.15em" }}
+            >
+              Pan<b>d</b>ey
+            </h1>
+
+            <p className="hero-reveal mb-8 max-w-sm font-circular-web text-blue-100 opacity-80 mt-5 text-sm leading-relaxed">
+              Building products that matter, from scalable cloud platforms to intelligent multimodal systems.
+              <br />
+              <span className="opacity-60">B.Tech ECE + Minor AI&nbsp;&amp;&nbsp;ML @ University of Delhi</span>
+            </p>
+
+            {/* pointer-events-auto so anchors inside the no-pointer-events parent are clickable */}
+            <div className="hero-reveal flex gap-4 flex-wrap pointer-events-auto">
+              <a
+                href="#projects"
+                className="group relative z-10 flex-center gap-1 cursor-pointer overflow-hidden rounded-full bg-violet-600 px-7 py-3 font-general text-xs uppercase text-white transition-all duration-300 hover:bg-violet-500"
+              >
+                <TiLocationArrow className="text-base" />
+                View Projects
+              </a>
+              <a
+                href="https://mail.google.com/mail/?view=cm&to=eshivpandey18@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={fireRocketConfetti}
+                className="group relative z-10 cursor-pointer overflow-hidden rounded-full px-7 py-3 font-general text-xs uppercase text-white transition-all duration-300 hover:bg-white/20"
+                style={{ background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)" }}
+              >
+                Get In Touch
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      <h1 className="special-font hero-heading absolute bottom-5 right-5 text-black">
-        G<b>A</b>MING
+      {/* Below-frame echo text */}
+      <h1
+        className="special-font hero-heading-sm absolute bottom-5 right-5 select-none pointer-events-none"
+        style={{ color: "#000000" }}
+      >
+        Dev<b>e</b>loper
       </h1>
     </div>
   );
