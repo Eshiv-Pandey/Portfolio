@@ -67,8 +67,8 @@ const Hero = () => {
 
         {/* Main text */}
         <div className="absolute left-0 top-0 z-40 size-full pointer-events-none flex flex-col">
-          <div className="mt-24 px-5 sm:px-10 pb-24">
-            <p className="hero-reveal font-general text-[10px] uppercase tracking-[0.35em] text-violet-400 mb-3">
+          <div className="mt-20 sm:mt-24 px-4 sm:px-10 pb-16 sm:pb-24">
+            <p className="hero-reveal font-general text-[8px] sm:text-[10px] uppercase tracking-[0.25em] sm:tracking-[0.35em] text-violet-400 mb-2 sm:mb-3">
               Full Stack Developer &nbsp;·&nbsp; AI / ML Enthusiast
             </p>
 
@@ -82,17 +82,17 @@ const Hero = () => {
               Pan<b>d</b>ey
             </h1>
 
-            <p className="hero-reveal mb-8 max-w-sm font-circular-web text-blue-100 opacity-80 mt-5 text-sm leading-relaxed">
+            <p className="hero-reveal mb-6 sm:mb-8 max-w-sm font-circular-web text-blue-100 opacity-80 mt-4 sm:mt-5 text-xs sm:text-sm leading-relaxed">
               Building products that matter, from scalable cloud platforms to intelligent multimodal systems.
               <br />
               <span className="opacity-60">B.Tech ECE + Minor AI&nbsp;&amp;&nbsp;ML @ University of Delhi</span>
             </p>
 
             {/* pointer-events-auto so anchors inside the no-pointer-events parent are clickable */}
-            <div className="hero-reveal flex gap-4 flex-wrap pointer-events-auto">
+            <div className="hero-reveal flex gap-3 sm:gap-4 flex-col sm:flex-row pointer-events-auto">
               <a
                 href="#projects"
-                className="group relative z-10 flex-center gap-1 cursor-pointer overflow-hidden rounded-full bg-violet-600 px-7 py-3 font-general text-xs uppercase text-white transition-all duration-300 hover:bg-violet-500"
+                className="group relative z-10 flex-center gap-1 cursor-pointer overflow-hidden rounded-full bg-violet-600 px-5 sm:px-7 py-2.5 sm:py-3 font-general text-[10px] sm:text-xs uppercase text-white transition-all duration-300 hover:bg-violet-500"
               >
                 <TiLocationArrow className="text-base" />
                 View Projects
@@ -102,7 +102,7 @@ const Hero = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={fireRocketConfetti}
-                className="group relative z-10 cursor-pointer overflow-hidden rounded-full px-7 py-3 font-general text-xs uppercase text-white transition-all duration-300 hover:bg-white/20"
+                className="group relative z-10 cursor-pointer overflow-hidden rounded-full px-5 sm:px-7 py-2.5 sm:py-3 font-general text-[10px] sm:text-xs uppercase text-white text-center transition-all duration-300 hover:bg-white/20"
                 style={{ background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)" }}
               >
                 Get In Touch

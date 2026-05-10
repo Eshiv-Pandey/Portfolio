@@ -8,6 +8,7 @@ const navItems = ["About", "Experience", "Projects", "Skills", "Contact"];
 const NavBar = () => {
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [isIndicatorActive, setIsIndicatorActive] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const audioElementRef = useRef(null);
   const navContainerRef = useRef(null);
@@ -52,6 +53,12 @@ const NavBar = () => {
     });
   }, [isNavVisible]);
 
+  // Close mobile menu when scrolling
+  useEffect(() => {
+    if (isMobileMenuOpen) setIsMobileMenuOpen(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentScrollY]);
+
   return (
     <div
       ref={navContainerRef}
@@ -72,6 +79,7 @@ const NavBar = () => {
 
           {/* Nav links + audio */}
           <div className="flex h-full items-center">
+            {/* Desktop nav links */}
             <div className="hidden md:block">
               {navItems.map((item, index) => (
                 <a
@@ -84,9 +92,10 @@ const NavBar = () => {
               ))}
             </div>
 
+            {/* Audio indicator */}
             <button
               onClick={toggleAudioIndicator}
-              className="ml-10 flex items-center space-x-0.5"
+              className="ml-6 md:ml-10 flex items-center space-x-0.5"
               aria-label="Toggle ambient audio"
             >
               <audio ref={audioElementRef} className="hidden" src="/audio/loop.mp3" loop />
@@ -98,9 +107,64 @@ const NavBar = () => {
                 />
               ))}
             </button>
+
+            {/* Mobile hamburger */}
+            <button
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              className="ml-4 md:hidden flex flex-col items-center justify-center gap-1.5 w-8 h-8"
+              aria-label="Toggle mobile menu"
+            >
+              <span
+                className={clsx(
+                  "block h-0.5 w-5 rounded-full bg-blue-50 transition-all duration-300 origin-center",
+                  isMobileMenuOpen && "rotate-45 translate-y-[4px]"
+                )}
+              />
+              <span
+                className={clsx(
+                  "block h-0.5 w-5 rounded-full bg-blue-50 transition-all duration-300",
+                  isMobileMenuOpen && "opacity-0 scale-0"
+                )}
+              />
+              <span
+                className={clsx(
+                  "block h-0.5 w-5 rounded-full bg-blue-50 transition-all duration-300 origin-center",
+                  isMobileMenuOpen && "-rotate-45 -translate-y-[4px]"
+                )}
+              />
+            </button>
           </div>
         </nav>
       </header>
+
+      {/* Mobile nav dropdown */}
+      <div
+        className={clsx(
+          "md:hidden absolute top-full left-0 right-0 mt-2 mx-4 overflow-hidden rounded-2xl transition-all duration-400 ease-in-out",
+          isMobileMenuOpen
+            ? "max-h-[400px] opacity-100 pointer-events-auto"
+            : "max-h-0 opacity-0 pointer-events-none"
+        )}
+        style={{
+          background: "rgba(10, 0, 20, 0.9)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
+          border: "1px solid rgba(255,255,255,0.08)",
+        }}
+      >
+        <div className="flex flex-col py-4">
+          {navItems.map((item, index) => (
+            <a
+              key={index}
+              href={`#${item.toLowerCase()}`}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="px-6 py-3.5 font-general text-sm uppercase tracking-wider text-blue-50/70 hover:text-blue-50 hover:bg-white/5 transition-all duration-200"
+            >
+              {item}
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };

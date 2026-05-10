@@ -45,7 +45,7 @@ const About = () => {
       </div>
 
       {/* hero2.mp4 inside the clip-path reveal */}
-      <div className="h-dvh w-screen" id="clip">
+      <div className="relative h-dvh w-screen" id="clip">
         <div className="mask-clip-path about-image">
           <video
             src="videos/hero2.mp4"
